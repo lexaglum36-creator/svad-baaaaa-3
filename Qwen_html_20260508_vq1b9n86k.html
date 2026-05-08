@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Арина & Алексей — Свадьба</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6bef7;
+      --text: #1e0f23;
+      --muted: #4a304f;
+      --accent: #1e0f23;
+      --line: rgba(30, 15, 35, 0.12);
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 90px 0;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    section.visible { opacity: 1; transform: translateY(0); }
+
+    h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; }
+    h1 { font-size: clamp(3rem, 7vw, 4.8rem); letter-spacing: 0.02em; line-height: 1.05; }
+    h2 { font-size: 1.6rem; margin-bottom: 28px; letter-spacing: 0.01em; }
+    p, ul, address { color: var(--muted); }
+    a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color 0.3s; }
+    a:hover { border-color: var(--accent); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 24px;
+    }
+    .hero .date {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 16px 0 36px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 14px 32px;
+      border: 1px solid var(--text);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s;
+      cursor: pointer;
+      background: transparent;
+    }
+    .btn:hover { background: var(--accent); color: var(--bg); }
+
+    .rings-icon {
+      color: var(--text);
+      margin: 0 auto 12px;
+      opacity: 0.85;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px 24px;
+      margin-top: 28px;
+    }
+    .info-item h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text); }
+    .info-item .address { font-size: 0.92rem; margin-bottom: 8px; }
+
+    .timeline { list-style: none; margin-top: 12px; }
+    .timeline li {
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .timeline time { font-family: var(--font-serif); font-size: 1.2rem; color: var(--text); }
+    .timeline .place { font-size: 0.9rem; }
+
+    .note-block {
+      text-align: center;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .note-block p { font-style: italic; font-family: var(--font-serif); font-size: 1.1rem; color: var(--text); }
+
+    .contact-block { text-align: center; }
+    .contact-link {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      display: inline-block;
+      margin: 18px 0 8px;
+      border-bottom: none;
+    }
+    .contact-sub { font-size: 0.85rem; letter-spacing: 0.05em; }
+
+    footer {
+      text-align: center;
+      padding: 48px 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 70px 0; }
+      h1 { font-size: 2.8rem; }
+      .timeline li { flex-direction: column; gap: 4px; }
+      .contact-link { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero visible">
+    <div class="container">
+      <h1>Арина & Алексей</h1>
+      
+      <!-- Минималистичные кольца (SVG) -->
+      <div class="rings-icon">
+        <svg viewBox="0 0 100 50" width="110" height="55" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="34" cy="25" r="18" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <circle cx="66" cy="25" r="18" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.65"/>
+        </svg>
+      </div>
+
+      <p class="date">30 июля 2026</p>
+      <a href="#details" class="btn">Подробнее</a>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="container">
+      <h2>Место и время</h2>
+      <p>Будем рады видеть вас. Пожалуйста, подтвердите присутствие до 15 июля.</p>
+      <div class="info-grid">
+        <div class="info-item">
+          <h3>Регистрация</h3>
+          <address class="address">14:20<br>г. Томск, ул. Розы Люксембург, 18а</address>
+          <a href="https://www.google.com/maps/search/?api=1&query=г.+Томск,+ул.+Розы+Люксембург,+18а" target="_blank" rel="noopener">Открыть карту</a>
+        </div>
+        <div class="info-item">
+          <h3>Банкет</h3>
+          <address class="address">18:00<br>Банкетный зал «Да Винчи»<br>ул. Кулёва, 24, 2 этаж</address>
+          <a href="https://www.google.com/maps/search/?api=1&query=Томск,+ул.+Кулёва,+24" target="_blank" rel="noopener">Открыть карту</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="container">
+      <h2>Программа</h2>
+      <ul class="timeline">
+        <li>
+          <time>14:20</time>
+          <span class="place">Регистрация брака (ЗАГС)</span>
+        </li>
+        <li>
+          <time>18:00</time>
+          <span class="place">Банкет («Да Винчи»)</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="dresscode">
+    <div class="container">
+      <div class="note-block">
+        <h2>О дресс-коде</h2>
+        <p>Мы не устанавливаем ограничений по цветам или стилю.<br>
+        Главное для нас — ваше присутствие и комфорт.<br>
+        Приходите в том, в чём чувствуете себя собой.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-block">
+        <h2>Подтверждение</h2>
+        <p>Пожалуйста, сообщите о вашем присутствии до 15 июля.<br>
+        Напишите нам в Telegram или позвоните:</p>
+        <a href="tel:+79627821112" class="contact-link">+7 (962) 782-11-12</a>
+        <p class="contact-sub">Арина или Алексей</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 · Томск</p>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    
+    document.querySelectorAll('section:not(.hero)').forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
